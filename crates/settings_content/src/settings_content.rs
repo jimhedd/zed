@@ -99,6 +99,9 @@ pub struct SettingsContent {
     /// Settings related to the file finder.
     pub file_finder: Option<FileFinderSettingsContent>,
 
+    /// Settings for the database panel.
+    pub database_panel: Option<DatabasePanelSettingsContent>,
+
     pub git_panel: Option<GitPanelSettingsContent>,
 
     pub tabs: Option<ItemSettingsContent>,
@@ -571,6 +574,44 @@ pub struct CallSettingsContent {
     ///
     /// Default: false
     pub share_on_join: Option<bool>,
+}
+
+#[with_fallible_options]
+#[derive(Debug, Default, PartialEq, Clone, Serialize, Deserialize, JsonSchema, MergeFrom)]
+pub struct DatabasePanelSettingsContent {
+    /// Whether to show the database panel button in the status bar.
+    ///
+    /// Default: true
+    pub button: Option<bool>,
+    /// Where to dock the database panel. Can be 'left' or 'right'.
+    ///
+    /// Default: right
+    pub dock: Option<DockPosition>,
+    /// Default width of the database panel in pixels.
+    ///
+    /// Default: 300
+    #[serde(serialize_with = "crate::serialize_optional_f32_with_two_decimal_places")]
+    pub default_width: Option<f32>,
+    /// Maximum number of result rows to display from a query.
+    ///
+    /// Default: 10000
+    pub max_result_rows: Option<usize>,
+    /// PostgreSQL connection configurations.
+    pub connections: Option<Vec<DatabaseConnectionConfigContent>>,
+}
+
+#[derive(Debug, Default, PartialEq, Clone, Serialize, Deserialize, JsonSchema, MergeFrom)]
+pub struct DatabaseConnectionConfigContent {
+    /// A unique name for this connection.
+    pub name: Option<String>,
+    /// The host to connect to.
+    pub host: Option<String>,
+    /// The port to connect to. Defaults to 5432 for PostgreSQL.
+    pub port: Option<u16>,
+    /// The database name.
+    pub database: Option<String>,
+    /// The user to authenticate as.
+    pub user: Option<String>,
 }
 
 #[with_fallible_options]

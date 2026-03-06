@@ -46,6 +46,7 @@ members = [
     "crates/crashes",
     "crates/credentials_provider",
     "crates/csv_preview",
+    "crates/database_view",
     "crates/dap",
     "crates/dap_adapters",
     "crates/db",
@@ -301,6 +302,7 @@ crashes = { path = "crates/crashes" }
 credentials_provider = { path = "crates/credentials_provider" }
 crossbeam = "0.8.4"
 csv_preview = { path = "crates/csv_preview"}
+database_view = { path = "crates/database_view" }
 dap = { path = "crates/dap" }
 dap_adapters = { path = "crates/dap_adapters" }
 db = { path = "crates/db" }
@@ -722,6 +724,7 @@ time = { version = "0.3", features = [
 ] }
 tiny_http = "0.8"
 tokio = { version = "1" }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] }
 tokio-tungstenite = { version = "0.26", features = ["__rustls-tls"] }
 tokio-socks = { version = "0.5.2", default-features = false, features = [
     "futures-io",

@@ -883,6 +883,20 @@
     // Default width of the collaboration panel.
     "default_width": 240,
   },
+  "database_panel": {
+    // Whether to show the database panel button in the status bar.
+    "button": true,
+    // Where to dock the database panel. Can be 'left' or 'right'.
+    "dock": "right",
+    // Default width of the database panel in pixels.
+    "default_width": 300,
+    // Maximum number of result rows to display from a query.
+    "max_result_rows": 10000,
+    // PostgreSQL connection configurations.
+    // Each connection needs: name, host, database, user.
+    // Port defaults to 5432. Password is prompted at connect time.
+    "connections": []
+  },
   "git_panel": {
     // Whether to show the git panel button in the status bar.
     "button": true,
