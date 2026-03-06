@@ -628,6 +628,7 @@
       "ctrl-shift-b": "outline_panel::ToggleFocus",
       "ctrl-shift-g": "git_panel::ToggleFocus",
       "ctrl-shift-d": "debug_panel::ToggleFocus",
+      "ctrl-alt-d": "database_panel::ToggleFocus",
       "ctrl-shift-/": "agent::ToggleFocus",
       "ctrl-k s": "workspace::SaveAll",
       "ctrl-k n": "encoding_selector::Toggle",
@@ -1462,4 +1463,10 @@
       "ctrl-c": "notebook::InterruptKernel",
     },
   },
+  {
+    "context": "SqlQueryView",
+    "bindings": {
+      "ctrl-enter": "database_view::ExecuteQuery"
+    }
+  }
 ]

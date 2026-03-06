@@ -639,6 +639,19 @@ actions!(
     ]
 );
 
+pub mod database_panel {
+    use gpui::actions;
+    actions!(
+        database_panel,
+        [
+            /// Toggles the database panel.
+            Toggle,
+            /// Toggles focus on the database panel.
+            ToggleFocus
+        ]
+    );
+}
+
 pub mod debug_panel {
     use gpui::actions;
     actions!(
